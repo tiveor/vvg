@@ -13,6 +13,11 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # TypeScript 7 ships no compiler API, which tsup's dts build needs.
+      # Drop this once tsup supports TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /cli
     schedule:
